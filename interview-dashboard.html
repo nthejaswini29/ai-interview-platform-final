@@ -620,6 +620,169 @@
             padding: 20px;
         }
 
+        /* NEW: Results Overlay CSS */
+        .results-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .results-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .results-header {
+            margin-bottom: 30px;
+        }
+
+        .results-header h2 {
+            color: #273b8f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .results-header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .score-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border-left: 5px solid #273b8f;
+        }
+
+        .score-card.overall {
+            border-left-color: #27ae60;
+            background: linear-gradient(135deg, #d5f4e6, #a8e6cf);
+        }
+
+        .score-card.part-a {
+            border-left-color: #3498db;
+            background: linear-gradient(135deg, #d6eaf8, #aed6f1);
+        }
+
+        .score-card.part-b {
+            border-left-color: #e74c3c;
+            background: linear-gradient(135deg, #fadbd8, #f1948a);
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .score-label {
+            font-size: 1.1em;
+            color: #58585b;
+            font-weight: 600;
+        }
+
+        .detailed-scores {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .part-section {
+            margin-bottom: 25px;
+        }
+
+        .part-section h4 {
+            color: #273b8f;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #8cc63e;
+            padding-bottom: 5px;
+        }
+
+        .question-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .question-score {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .question-score.excellent { border-color: #27ae60; background: #d5f4e6; }
+        .question-score.good { border-color: #f39c12; background: #fcf3cf; }
+        .question-score.poor { border-color: #e74c3c; background: #fadbd8; }
+
+        .performance-summary {
+            background: linear-gradient(135deg, #273b8f, #8cc63e);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .close-results {
+            background: #273b8f;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .visit-website {
+            background: #8cc63e;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
         @media (max-width: 768px) {
             .container {
                 flex-direction: column;
@@ -790,6 +953,61 @@
             <p>You've successfully completed the <strong>Theory & Conceptual Knowledge</strong> section.</p>
             <p>Ready to move to <strong>Part B: Practical Coding Challenges</strong>?</p>
             <button class="continue-btn" onclick="startPartB()">Continue to Part B 💻</button>
+        </div>
+    </div>
+
+    <!-- NEW: Results Overlay -->
+    <div class="results-overlay" id="resultsOverlay">
+        <div class="results-container">
+            <div class="results-header">
+                <h2>🎉 Interview Complete!</h2>
+                <p>Here are your detailed results from the Techurate Systems technical assessment</p>
+            </div>
+
+            <div class="score-cards">
+                <div class="score-card overall">
+                    <div class="score-number" id="overallScore">0%</div>
+                    <div class="score-label">Overall Score</div>
+                </div>
+                <div class="score-card part-a">
+                    <div class="score-number" id="partAScore">0%</div>
+                    <div class="score-label">Part A - Theory</div>
+                </div>
+                <div class="score-card part-b">
+                    <div class="score-number" id="partBScore">0%</div>
+                    <div class="score-label">Part B - Coding</div>
+                </div>
+            </div>
+
+            <div class="detailed-scores">
+                <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Question-by-Question Breakdown</h3>
+                
+                <div class="part-section">
+                    <h4>📚 Part A: Theory & Conceptual Knowledge</h4>
+                    <div class="question-scores" id="partAQuestionScores">
+                        <!-- Individual question scores will be populated here -->
+                    </div>
+                </div>
+
+                <div class="part-section">
+                    <h4>💻 Part B: Practical Coding Challenges</h4>
+                    <div class="question-scores" id="partBQuestionScores">
+                        <!-- Individual question scores will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="performance-summary">
+                <h3 style="margin-bottom: 15px;">📊 Performance Summary</h3>
+                <div id="performanceSummary">
+                    <!-- Performance analysis will be populated here -->
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="close-results" onclick="closeResults()">Continue</button>
+                <a href="https://techurate.com" class="visit-website">Visit Techurate Systems</a>
+            </div>
         </div>
     </div>
 
@@ -1048,6 +1266,128 @@
             currentQuestionIndex = 10;
             displayCurrentQuestion();
             updatePartDisplay();
+        }
+
+        // NEW: Show detailed results
+        function showDetailedResults(result) {
+            const overlay = document.getElementById('resultsOverlay');
+            
+            // Populate main scores
+            document.getElementById('overallScore').textContent = result.percentage + '%';
+            document.getElementById('partAScore').textContent = result.partAScore + '%';
+            document.getElementById('partBScore').textContent = result.partBScore + '%';
+            
+            // Populate individual question scores
+            populateQuestionScores(result);
+            
+            // Populate performance summary
+            populatePerformanceSummary(result);
+            
+            // Show overlay
+            overlay.style.display = 'flex';
+        }
+
+        function populateQuestionScores(result) {
+            const partAContainer = document.getElementById('partAQuestionScores');
+            const partBContainer = document.getElementById('partBQuestionScores');
+            
+            // Clear existing scores
+            partAContainer.innerHTML = '';
+            partBContainer.innerHTML = '';
+            
+            // Use actual individual scores if available from server
+            if (result.detailedFeedback && result.detailedFeedback.partA) {
+                result.detailedFeedback.partA.forEach((item, index) => {
+                    const scoreElement = createQuestionScoreElement(index + 1, item.score, 10);
+                    partAContainer.appendChild(scoreElement);
+                });
+            } else {
+                // Fallback: simulate scores based on part average
+                for (let i = 1; i <= 10; i++) {
+                    const scoreElement = createQuestionScoreElement(i, result.partAScore);
+                    partAContainer.appendChild(scoreElement);
+                }
+            }
+            
+            if (result.detailedFeedback && result.detailedFeedback.partB) {
+                result.detailedFeedback.partB.forEach((item, index) => {
+                    const scoreElement = createQuestionScoreElement(index + 11, item.score, 10);
+                    partBContainer.appendChild(scoreElement);
+                });
+            } else {
+                // Fallback: simulate scores based on part average
+                for (let i = 11; i <= 20; i++) {
+                    const scoreElement = createQuestionScoreElement(i, result.partBScore);
+                    partBContainer.appendChild(scoreElement);
+                }
+            }
+        }
+
+        function createQuestionScoreElement(questionNum, scoreOrPercentage, maxScore = 10) {
+            const element = document.createElement('div');
+            element.className = 'question-score';
+            
+            // Handle both individual scores and percentages
+            let score, percentage;
+            if (typeof scoreOrPercentage === 'string' && scoreOrPercentage.includes('/')) {
+                // Format: "8/10"
+                score = parseInt(scoreOrPercentage.split('/')[0]);
+                percentage = (score / maxScore) * 100;
+            } else if (scoreOrPercentage <= 10) {
+                // Individual score out of 10
+                score = scoreOrPercentage;
+                percentage = (score / 10) * 100;
+            } else {
+                // Percentage
+                percentage = scoreOrPercentage;
+                score = Math.round((percentage / 100) * 10);
+            }
+            
+            // Apply styling based on score
+            if (percentage >= 80) element.classList.add('excellent');
+            else if (percentage >= 60) element.classList.add('good');
+            else element.classList.add('poor');
+            
+            element.innerHTML = `
+                <div style="font-weight: bold;">Q${questionNum}</div>
+                <div>${score}/10</div>
+                <div>${Math.round(percentage)}%</div>
+            `;
+            
+            return element;
+        }
+
+        function populatePerformanceSummary(result) {
+            const container = document.getElementById('performanceSummary');
+            
+            let strengthArea = result.partAScore >= result.partBScore ? 'Theory & Concepts' : 'Coding Challenges';
+            let improvementArea = result.partAScore < result.partBScore ? 'Theory & Concepts' : 'Coding Challenges';
+            
+            let performanceLevel = '';
+            if (result.percentage >= 90) performanceLevel = 'Outstanding';
+            else if (result.percentage >= 80) performanceLevel = 'Excellent';
+            else if (result.percentage >= 70) performanceLevel = 'Good';
+            else if (result.percentage >= 60) performanceLevel = 'Average';
+            else performanceLevel = 'Needs Improvement';
+            
+            container.innerHTML = `
+                <p><strong>Overall Performance:</strong> ${performanceLevel} (${result.percentage}%)</p>
+                <p><strong>Strongest Area:</strong> ${strengthArea}</p>
+                <p><strong>Growth Opportunity:</strong> ${improvementArea}</p>
+                <p><strong>Total Questions:</strong> 20 (10 Theory + 10 Coding)</p>
+                <p><strong>Interview Duration:</strong> ${formatDuration(result.duration)}</p>
+                <p style="margin-top: 15px; font-style: italic;">Thank you for completing the Techurate Systems technical assessment. Our team will review your responses and contact you soon.</p>
+            `;
+        }
+
+        function formatDuration(milliseconds) {
+            const minutes = Math.floor(milliseconds / 60000);
+            const seconds = Math.floor((milliseconds % 60000) / 1000);
+            return `${minutes} minutes ${seconds} seconds`;
+        }
+
+        function closeResults() {
+            window.location.href = 'https://techurate.com';
         }
 
         // UPDATED: Initialize interview with 20 questions (Part A + Part B)
@@ -1411,7 +1751,7 @@
             }, 3000);
         }
 
-        // Submit interview
+        // UPDATED: Submit interview with enhanced results display
         async function submitInterview(terminated = false) {
             interviewCompleted = true;
             clearInterval(timerInterval);
@@ -1451,17 +1791,8 @@
                 // Clear localStorage
                 localStorage.removeItem('interviewAnswers');
                 
-                // Show success message
-                alert(`Interview submitted successfully! 
-                
-Overall Score: ${result.percentage}%
-Part A (Theory): ${result.partAScore}%  
-Part B (Coding): ${result.partBScore}%
-
-Thank you for taking the Techurate Systems technical assessment.`);
-                
-                // Redirect to company website
-                window.location.href = 'https://techurate.com';
+                // Show detailed results instead of basic alert
+                showDetailedResults(result);
                 
             } catch (error) {
                 console.error('❌ Error submitting interview:', error);
